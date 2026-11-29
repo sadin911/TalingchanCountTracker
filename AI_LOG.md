@@ -85,3 +85,5 @@
 [2026-11-12 22:35] Major | Antigravity | Release | v1.8.0 - Remote Streamable HTTP MCP Server (talingchan.tcgcount.com/mcp) & Scoped AI Token Manager
 [2026-11-12 22:49] Major | Antigravity | Edit | src/services/mcpTokenService.ts, src/worker.ts, src/components/layout/AccountMenu.tsx, wrangler.jsonc - fixed Firestore permission error via users/{uid}/mcp_tokens + Cloudflare R2 Edge Vault (/mcp/vault) and added persistent Copy Token button
 [2026-11-12 22:49] Major | Antigravity | Release | v1.8.1 - Fix MCP Token creation permissions via R2 Edge Vault & allow re-copying created tokens anytime
+[2026-11-30 02:36] Major | Claude Code | Edit | src/utils/collectionFilter.ts(+test), src/components/collection/CollectionPage.tsx, FilterBar.tsx - owned filter (ทั้งหมด/มีแล้ว/ยังไม่มี) on collection page
+[2026-11-30 02:36] Major | Claude Code | Release | v1.8.2 - Collection owned/missing filter toggle

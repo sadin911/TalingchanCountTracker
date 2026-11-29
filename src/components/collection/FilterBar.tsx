@@ -1,5 +1,6 @@
 import { Search, X, SlidersHorizontal } from 'lucide-react';
 import type { CardColor, CardType, TalingchanSet } from '../../types/card.ts';
+import type { OwnedFilter } from '../../utils/collectionFilter.ts';
 import { CARD_COLORS, CARD_TYPES, COLOR_STYLES } from '../../constants/botc.ts';
 
 interface FilterBarProps {
@@ -14,8 +15,16 @@ interface FilterBarProps {
   sets: TalingchanSet[];
   sortBy: 'number' | 'cost' | 'power' | 'name';
   onSortChange: (sort: 'number' | 'cost' | 'power' | 'name') => void;
+  ownedFilter: OwnedFilter;
+  onOwnedFilterChange: (f: OwnedFilter) => void;
   totalVisible: number;
 }
+
+const OWNED_OPTIONS: { value: OwnedFilter; label: string }[] = [
+  { value: 'all', label: 'ทั้งหมด' },
+  { value: 'owned', label: 'มีแล้ว' },
+  { value: 'missing', label: 'ยังไม่มี' },
+];
 
 export function FilterBar({
   searchQuery,
@@ -29,6 +38,8 @@ export function FilterBar({
   sets,
   sortBy,
   onSortChange,
+  ownedFilter,
+  onOwnedFilterChange,
   totalVisible,
 }: FilterBarProps) {
   return (
@@ -148,8 +159,34 @@ export function FilterBar({
           })}
         </div>
 
-        <div className="text-xs text-slate-400 font-medium">
-          พบ <span className="text-rose-400 font-bold">{totalVisible}</span> ใบ
+        <div className="flex items-center gap-2 flex-wrap">
+          <div
+            role="radiogroup"
+            aria-label="สถานะการสะสม"
+            data-testid="owned-filter"
+            className="flex rounded-lg border border-slate-800 overflow-hidden"
+          >
+            {OWNED_OPTIONS.map(({ value, label }) => (
+              <button
+                key={value}
+                role="radio"
+                aria-checked={ownedFilter === value}
+                data-testid={`owned-filter-${value}`}
+                onClick={() => onOwnedFilterChange(value)}
+                className={`text-xs px-2.5 py-1 transition-all ${
+                  ownedFilter === value
+                    ? 'bg-rose-600 text-white font-bold shadow-sm shadow-rose-600/30'
+                    : 'bg-slate-900/60 text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div className="text-xs text-slate-400 font-medium">
+            พบ <span className="text-rose-400 font-bold">{totalVisible}</span> ใบ
+          </div>
         </div>
       </div>
     </div>
