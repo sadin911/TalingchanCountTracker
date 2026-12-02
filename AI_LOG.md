@@ -87,3 +87,7 @@
 [2026-11-12 22:49] Major | Antigravity | Release | v1.8.1 - Fix MCP Token creation permissions via R2 Edge Vault & allow re-copying created tokens anytime
 [2026-11-30 02:36] Major | Claude Code | Edit | src/utils/collectionFilter.ts(+test), src/components/collection/CollectionPage.tsx, FilterBar.tsx - owned filter (ทั้งหมด/มีแล้ว/ยังไม่มี) on collection page
 [2026-11-30 02:36] Major | Claude Code | Release | v1.8.2 - Collection owned/missing filter toggle
+
+[2026-12-03 00:28] Major | Antigravity | Edit | scripts/*, src/data/* - sync CC03 (91 cards, 2,105 total across 40 sets) & 36 deep meme lore entries
+[2026-12-03 00:28] Major | Antigravity | Bash | node scripts/upload-to-r2.mjs CC03 - uploaded 91 HD WebP card images to R2
+[2026-12-03 00:28] Major | Antigravity | Release | v1.9.0 - Sync CC03 (2,105 cards across 40 sets) & deploy PR #1 owned/missing filter to Prod

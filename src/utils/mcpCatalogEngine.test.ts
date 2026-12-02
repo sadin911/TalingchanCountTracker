@@ -83,10 +83,11 @@ describe('MCP Catalog & Scoped Security Engine', () => {
     expect(detail.imageUrl).toContain('r2.dev/card-images/BT12/001.webp');
   });
 
-  it('lists all 39 official card sets', () => {
+  it('lists all 40 official card sets', () => {
     const res = listSetsMcp();
-    expect(res.totalSets).toBe(39);
+    expect(res.totalSets).toBe(40);
     expect(res.sets.some((s) => s.code === 'BT12' && s.cardCount === 98)).toBe(true);
+    expect(res.sets.some((s) => s.code === 'CC03' && s.cardCount === 91)).toBe(true);
   });
 
   it('validates a deck list using official Battle of Talingchan rules', () => {

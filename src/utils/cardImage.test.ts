@@ -32,12 +32,12 @@ describe('Card Image Resolver & Official BotTCG Catalog Integrity', () => {
     expect(resolveCardImageUrl(null, null)).toBe(DEFAULT_CARD_PLACEHOLDER);
   });
 
-  it('contains all 2,014 official cards across 39 sets with zero broken placeholders', () => {
-    expect(cardsData.length).toBe(2014);
-    expect(setsData.length).toBe(39);
+  it('contains all 2,105 official cards across 40 sets with zero broken placeholders', () => {
+    expect(cardsData.length).toBe(2105);
+    expect(setsData.length).toBe(40);
 
     const uniqueIds = new Set(cardsData.map((c) => c.id));
-    expect(uniqueIds.size).toBe(2014);
+    expect(uniqueIds.size).toBe(2105);
 
     for (const card of cardsData) {
       expect(card.setCode).toBeTruthy();
@@ -49,9 +49,9 @@ describe('Card Image Resolver & Official BotTCG Catalog Integrity', () => {
       expect(card.memeLore!.length).toBeGreaterThan(80);
     }
 
-    // Verify 100% distinct per-card deep lore across all 1,166 unique card names
+    // Verify 100% distinct per-card deep lore across all 1,202 unique card names
     const loreValues = Object.values(cardSpecificLore);
-    expect(loreValues.length).toBe(1166);
-    expect(new Set(loreValues).size).toBe(1166);
+    expect(loreValues.length).toBe(1202);
+    expect(new Set(loreValues).size).toBe(1202);
   });
 });

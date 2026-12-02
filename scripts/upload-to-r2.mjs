@@ -1,4 +1,5 @@
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
+import { FetchHttpHandler } from '@smithy/fetch-http-handler';
 import fs from 'fs';
 import path from 'path';
 
@@ -14,6 +15,7 @@ if (!accessKey || !secretKey || !endpoint) {
   process.exit(1);
 }
 
+const useProxyFetch = Boolean(process.env.HTTPS_PROXY || process.env.https_proxy);
 const s3 = new S3Client({
   region: 'auto',
   endpoint: endpoint,
@@ -21,6 +23,7 @@ const s3 = new S3Client({
     accessKeyId: accessKey,
     secretAccessKey: secretKey,
   },
+  ...(useProxyFetch ? { requestHandler: new FetchHttpHandler() } : {}),
 });
 
 const CARD_DIR = path.resolve('public/card-images');
@@ -56,12 +59,15 @@ async function uploadFile(filePath) {
 }
 
 async function main() {
+  const targetSubdir = process.argv[2];
+  const scanDir = targetSubdir ? path.join(CARD_DIR, targetSubdir) : CARD_DIR;
+
   console.log(`🚀 Starting Cloudflare R2 Upload for Battle of Talingchan...`);
   console.log(`📦 Bucket: "${BUCKET_NAME}"`);
   console.log(`🌐 Public Domain: "${PUBLIC_R2_URL}"`);
-  console.log(`🔍 Scanning local images in ${CARD_DIR}...`);
+  console.log(`🔍 Scanning local images in ${scanDir}...`);
 
-  const allFiles = getAllFiles(CARD_DIR);
+  const allFiles = getAllFiles(scanDir);
   console.log(`📦 Found ${allFiles.length} images to sync to R2.\n`);
 
   if (allFiles.length === 0) {

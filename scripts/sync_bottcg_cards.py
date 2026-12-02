@@ -23,7 +23,7 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 }
 
-CARD_DB_URL = "https://cdn.bottcg.com/data/cards.feab7649.json"
+CARD_DB_URL = "https://cdn.bottcg.com/data/cards.94240c40.json"
 CDN_CARDS_BASE = "https://cdn.bottcg.com/cards"
 SPECIAL_RARITIES = {"SCR", "PR", "CBR"}
 RARITY_SUFFIX_SETS = {"B2SA", "B2SB"}
@@ -33,6 +33,7 @@ FOLDER_MAP = {
     "BT12": "thankyoupnes",
     "B2SA": "thankyoupnes",
     "B2SB": "thankyoupnes",
+    "CC03": "234b2o",
 }
 
 SET_METADATA = [
@@ -62,6 +63,7 @@ SET_METADATA = [
     # Special & Community Sets
     {"code": "CC01", "name": "Community Collection 01", "type": "Special", "releasedAt": "2024-03-01"},
     {"code": "CC02", "name": "Community Collection 02", "type": "Special", "releasedAt": "2024-07-01"},
+    {"code": "CC03", "name": "Community Collection 03", "type": "Special", "releasedAt": "2026-11-28"},
     {"code": "KD00", "name": "ศึกชิงเจ้ายุทธภพ (KD00)", "type": "Special", "releasedAt": "2024-04-01"},
     {"code": "KD01", "name": "อวาตาร์ลงทัณฑ์", "type": "Special", "releasedAt": "2024-05-10"},
     {"code": "KD02", "name": "พันธสัญญาโลหิต", "type": "Special", "releasedAt": "2024-07-12"},
@@ -141,8 +143,8 @@ def map_rarity(raw_rare: str | None) -> str:
 
 def clean_effect_text(main_effect: str | None, favor_text: str | None) -> str:
     text = (main_effect or "").strip()
-    # Convert {symbol X} to [เผ่า: X] for clean readability
-    text = re.sub(r"\{symbol\s+([^}]+)\}", r"[\1]", text)
+    # Convert {symbol X} to [X] for clean readability
+    text = re.sub(r"\{symbol\s*:?\s*([^}]+)\}", r"[\1]", text, flags=re.IGNORECASE)
     if not text and favor_text:
         return favor_text.strip()
     return text

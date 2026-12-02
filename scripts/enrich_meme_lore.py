@@ -15,7 +15,7 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARDS_JSON_PATH = os.path.join(ROOT_DIR, "src/data/talingchanCards.json")
 CARD_SPECIFIC_LORE_PATH = os.path.join(ROOT_DIR, "src/data/cardSpecificLore.json")
 WIKI_DUMP_PATH = r"C:\Users\User\.gemini\antigravity\brain\b35cb76e-90eb-4e25-af7f-b26b5eea0713\scratch\wiki_dump.json"
-OFFICIAL_CARDS_URL = "https://cdn.bottcg.com/data/cards.feab7649.json"
+OFFICIAL_CARDS_URL = "https://cdn.bottcg.com/data/cards.94240c40.json"
 FANDOM_API_URL = "https://battle-of-talingchan.fandom.com/th/api.php"
 
 
