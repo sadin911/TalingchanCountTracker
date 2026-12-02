@@ -6,6 +6,8 @@ import { FilterBar } from './FilterBar.tsx';
 import { SetProgressView } from './SetProgressView.tsx';
 import { CardGrid } from './CardGrid.tsx';
 import { CardDetailModal } from './CardDetailModal.tsx';
+import { useCollectionStore } from '../../store/collectionStore.ts';
+import { filterByOwnership, type OwnedFilter } from '../../utils/collectionFilter.ts';
 
 const cards: TalingchanCard[] = cardDataRaw as TalingchanCard[];
 const sets: TalingchanSet[] = setDataRaw as TalingchanSet[];
@@ -16,6 +18,8 @@ export function CollectionPage() {
   const [selectedType, setSelectedType] = useState<CardType | null>(null);
   const [selectedSet, setSelectedSet] = useState<string>('ALL');
   const [sortBy, setSortBy] = useState<'number' | 'cost' | 'power' | 'name'>('number');
+  const [ownedFilter, setOwnedFilter] = useState<OwnedFilter>('all');
+  const ownedCards = useCollectionStore((s) => s.cards);
   const [activeModalCard, setActiveModalCard] = useState<TalingchanCard | null>(null);
 
   // Filter & Sort
@@ -51,6 +55,9 @@ export function CollectionPage() {
       result = result.filter((c) => c.cardType === selectedType);
     }
 
+    // Ownership filter
+    result = filterByOwnership(result, ownedCards, ownedFilter);
+
     // Sort
     return [...result].sort((a, b) => {
       if (sortBy === 'cost') {
@@ -69,7 +76,7 @@ export function CollectionPage() {
       // default: number / ID
       return a.id.localeCompare(b.id);
     });
-  }, [searchQuery, selectedSet, selectedColor, selectedType, sortBy]);
+  }, [searchQuery, selectedSet, selectedColor, selectedType, sortBy, ownedFilter, ownedCards]);
 
   const activeSetObj = useMemo(() => {
     if (selectedSet === 'ALL') return null;
@@ -94,6 +101,8 @@ export function CollectionPage() {
         sets={sets}
         sortBy={sortBy}
         onSortChange={setSortBy}
+        ownedFilter={ownedFilter}
+        onOwnedFilterChange={setOwnedFilter}
         totalVisible={filteredCards.length}
       />
 
